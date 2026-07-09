@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yatin — Designer × Developer</title>
+  <meta name="description" content="Bold portfolio of a designer and creative developer. WebGL, motion and code." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- Preloader -->
+  <div class="preloader" id="preloader">
+    <span class="preloader__text">YATIN&reg;</span><!-- CUSTOMIZE: your name -->
+    <span class="preloader__count" id="preloader-count">0</span>
+  </div>
+
+  <!-- Custom cursor -->
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+
+  <!-- Grain overlay -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="header">
+    <a href="#top" class="header__logo" data-magnetic>YATIN&reg;</a><!-- CUSTOMIZE: your name -->
+    <nav class="header__nav">
+      <a href="#about" data-magnetic>About</a>
+      <a href="#work" data-magnetic>Work</a>
+      <a href="#contact" data-magnetic>Contact</a>
+    </nav>
+    <span class="header__badge"><i></i>Available for work</span>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <canvas id="webgl" class="hero__canvas" aria-hidden="true"></canvas>
+      <h1 class="hero__title">
+        <span class="line"><span>CREATIVE</span></span>
+        <span class="line line--accent"><span>DESIGNER &times;</span></span>
+        <span class="line"><span>DEVELOPER</span></span>
+      </h1>
+      <div class="hero__meta">
+        <p>Portfolio &mdash; Vol.01</p>
+        <p>Based on planet Earth<br />working worldwide</p><!-- CUSTOMIZE: your location -->
+        <p class="hero__scroll">Scroll &darr;</p>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track" id="marquee-track">
+        <span>DESIGN &mdash; DEVELOP &mdash; DEPLOY &mdash; REPEAT &mdash;&nbsp;</span>
+        <span>DESIGN &mdash; DEVELOP &mdash; DEPLOY &mdash; REPEAT &mdash;&nbsp;</span>
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section class="about section" id="about">
+      <p class="section__label" data-reveal>01 / About</p>
+      <p class="about__statement" id="about-statement">I&rsquo;m a designer&ndash;developer hybrid crafting bold digital experiences where type, motion and code collide.</p><!-- CUSTOMIZE: your bio -->
+      <div class="about__grid">
+        <div data-reveal>
+          <h3>Design</h3>
+          <p>Art direction, interfaces and identities with an obsession for detail.</p>
+        </div>
+        <div data-reveal>
+          <h3>Development</h3>
+          <p>Creative frontend engineering &mdash; WebGL, animation and performance.</p>
+        </div>
+        <div data-reveal>
+          <h3>Motion</h3>
+          <p>Interactions that feel alive. Nothing static, nothing boring.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="skills section">
+      <p class="section__label" data-reveal>02 / Stack</p>
+      <ul class="skills__list">
+        <li data-reveal>Three.js / WebGL</li>
+        <li data-reveal>GSAP / Lenis</li>
+        <li data-reveal>JavaScript / TypeScript</li>
+        <li data-reveal>Supabase</li>
+        <li data-reveal>UI / UX Design</li>
+        <li data-reveal>Figma &rarr; Code</li>
+      </ul>
+    </section>
+
+    <!-- WORK -->
+    <section class="work section" id="work">
+      <p class="section__label" data-reveal>03 / Selected Work</p>
+      <!-- CUSTOMIZE: replace with your real projects -->
+      <a href="#" class="work__item" data-reveal>
+        <span class="work__index">01</span>
+        <span class="work__name">Project One</span>
+        <span class="work__tags">WebGL &middot; Art Direction</span>
+      </a>
+      <a href="#" class="work__item" data-reveal>
+        <span class="work__index">02</span>
+        <span class="work__name">Project Two</span>
+        <span class="work__tags">E-commerce &middot; Motion</span>
+      </a>
+      <a href="#" class="work__item" data-reveal>
+        <span class="work__index">03</span>
+        <span class="work__name">Project Three</span>
+        <span class="work__tags">Brand &middot; Interface</span>
+      </a>
+      <a href="#" class="work__item" data-reveal>
+        <span class="work__index">04</span>
+        <span class="work__name">Project Four</span>
+        <span class="work__tags">App &middot; Design System</span>
+      </a>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact section" id="contact">
+      <p class="section__label" data-reveal>04 / Contact</p>
+      <h2 class="contact__title" data-reveal>LET&rsquo;S<br /><span>TALK</span></h2>
+      <form class="contact__form" id="contact-form">
+        <input type="text" name="name" placeholder="Your name" autocomplete="name" required />
+        <input type="email" name="email" placeholder="Your email" autocomplete="email" required />
+        <textarea name="message" rows="4" placeholder="Tell me about your project" required></textarea>
+        <button type="submit" data-magnetic>Send it &rarr;</button>
+        <p class="contact__status" id="form-status" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__socials">
+      <!-- CUSTOMIZE: your social links -->
+      <a href="https://gitlab.com/yatin-x01" target="_blank" rel="noreferrer" data-magnetic>GitLab</a>
+      <a href="#" data-magnetic>LinkedIn</a>
+      <a href="#" data-magnetic>X / Twitter</a>
+      <a href="#" data-magnetic>Instagram</a>
+    </div>
+    <p>&copy; 2026 Yatin &mdash; Designed &amp; built by me, obviously.</p>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

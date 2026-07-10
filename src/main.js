@@ -1,4 +1,5 @@
 import './style.css';
+import './dashboard.css';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -6,6 +7,7 @@ import { initScene } from './scene.js';
 import { runIntro, initAnimations } from './animations.js';
 import { initCursor } from './cursor.js';
 import { initContactForm } from './contact.js';
+import { initDashboard } from './dashboard.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -33,4 +35,5 @@ if (!reduced) {
 initCursor();
 initScene(reduced);
 initContactForm();
+initDashboard();
 runIntro(reduced, () => initAnimations(reduced));

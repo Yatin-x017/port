@@ -29,6 +29,7 @@
       <a href="#about" data-magnetic>About</a>
       <a href="#work" data-magnetic>Work</a>
       <a href="#contact" data-magnetic>Contact</a>
+      <a href="#dashboard" data-magnetic style="color: var(--accent);">Dashboard</a>
     </nav>
     <span class="header__badge"><i></i>Available for work</span>
   </header>
@@ -128,7 +129,466 @@
         <p class="contact__status" id="form-status" role="status"></p>
       </form>
     </section>
+
+    <!-- PREMIUM COMMAND CENTER DASHBOARD -->
+    <section id="dashboard-container">
+      <div class="dash-grid-bg"></div>
+      <div class="dash-content">
+        <!-- Welcome header -->
+        <div class="dash-header-sec">
+          <div class="dash-welcome">
+            <h1>Good Morning, Yatin 👋</h1>
+            <p>Welcome back to your command center. Live insights and controls are active.</p>
+          </div>
+          <div class="dash-actions-group">
+            <button class="dash-btn" id="palette-trigger">
+              <span>Command Palette</span>
+              <span class="kbm-hint">⌘K</span>
+            </button>
+            <button class="dash-btn accent" onclick="window.location.hash='#contact'">New Client Message</button>
+          </div>
+        </div>
+
+        <!-- Metric Cards -->
+        <div class="dash-kpi-grid">
+          <div class="dash-kpi-card" data-magnetic>
+            <div class="dash-kpi-label">
+              <span>Portfolio Views</span>
+              <span class="dash-kpi-icon">👁</span>
+            </div>
+            <div class="dash-kpi-val" id="cnt-views">0</div>
+            <div class="dash-kpi-change positive">↑ 12% <span style="color: var(--dash-muted);">this week</span></div>
+          </div>
+          <div class="dash-kpi-card" data-magnetic>
+            <div class="dash-kpi-label">
+              <span>Messages</span>
+              <span class="dash-kpi-icon">💬</span>
+            </div>
+            <div class="dash-kpi-val" id="cnt-msgs">0</div>
+            <div class="dash-kpi-change positive">+4 today <span style="color: var(--dash-muted);">&nbsp;unread</span></div>
+          </div>
+          <div class="dash-kpi-card" data-magnetic>
+            <div class="dash-kpi-label">
+              <span>Bookings</span>
+              <span class="dash-kpi-icon">📅</span>
+            </div>
+            <div class="dash-kpi-val" id="cnt-books">0</div>
+            <div class="dash-kpi-change neutral">3 pending <span style="color: var(--dash-muted);">&nbsp;slots</span></div>
+          </div>
+          <div class="dash-kpi-card" data-magnetic>
+            <div class="dash-kpi-label">
+              <span>Revenue</span>
+              <span class="dash-kpi-icon">💸</span>
+            </div>
+            <div class="dash-kpi-val" id="cnt-rev">0</div>
+            <div class="dash-kpi-change positive">↑ 18% <span style="color: var(--dash-muted);">&nbsp;growth</span></div>
+          </div>
+        </div>
+
+        <!-- Subpage Tabs Navigation -->
+        <div class="dash-tabs">
+          <button class="dash-tab-btn active" data-tab="home">Analytics & Core</button>
+          <button class="dash-tab-btn" data-tab="bookings">Bookings Timeline</button>
+          <button class="dash-tab-btn" data-tab="messages">Inbox Client Chat</button>
+          <button class="dash-tab-btn" data-tab="blogs">Blog Analytics</button>
+          <button class="dash-tab-btn" data-tab="projects">Interactive Projects</button>
+          <button class="dash-tab-btn" data-tab="revenue">Stripe Ledger</button>
+        </div>
+
+        <!-- PANELS CONTAINER -->
+        <!-- PANEL 1: ANALYTICS & CORE -->
+        <div class="dash-panel active" id="panel-home">
+          <div class="dash-grid-main">
+            <!-- Left Chart -->
+            <div class="dash-card">
+              <div class="dash-card-title">
+                <span>Portfolio Views (Last 30 Days)</span>
+                <span class="kbm-hint">Interactive Nodes</span>
+              </div>
+              <div class="chart-container" id="chart-views-container">
+                <!-- SVG injected dynamically -->
+              </div>
+            </div>
+            <!-- Right Sidebar widgets -->
+            <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+              <!-- Live visitors -->
+              <div class="dash-card">
+                <div class="dash-card-title">
+                  <span class="live-badge"><i></i>Live Visitors</span>
+                  <span class="globe-spinning">🌍</span>
+                </div>
+                <div class="live-visitor-sec">
+                  <div style="font-size: 2.5rem; font-weight: 500;" id="live-visitors-total">7</div>
+                  <div class="live-countries" id="live-countries-container">
+                    <!-- Loaded dynamically -->
+                  </div>
+                </div>
+              </div>
+
+              <!-- Ask AI Productivity Panel -->
+              <div class="dash-card">
+                <div class="dash-card-title">
+                  <span>AI Productivity Assistant</span>
+                  <span class="kbm-hint">Smart Assistant</span>
+                </div>
+                <div class="ai-assistant-sec">
+                  <div class="ai-history" id="ai-history">
+                    <div class="ai-bubble bot">Hello! I'm your AI Portfolio copilot. Ask me anything, or run one of the presets.</div>
+                  </div>
+                  <div class="ai-presets">
+                    <div class="ai-preset-chip">Summarize today's messages</div>
+                    <div class="ai-preset-chip">Generate high-performance SEO Keywords</div>
+                    <div class="ai-preset-chip">Analyze Traffic growth</div>
+                  </div>
+                  <div class="ai-input-row">
+                    <input type="text" class="ai-input-box" id="ai-input" placeholder="Ask AI... (Press Enter)" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Heatmap calendar (Contributions) -->
+          <div class="dash-card" style="margin-top: 1.5rem;">
+            <div class="dash-card-title">
+              <span>Visitor Engagement Matrix</span>
+              <span style="color: var(--dash-muted); font-size: 0.8rem;">Daily activity heatmap calendar</span>
+            </div>
+            <div class="heatmap-calendar">
+              <div class="heatmap-day lvl-1"></div>
+              <div class="heatmap-day lvl-2"></div>
+              <div class="heatmap-day lvl-4"></div>
+              <div class="heatmap-day lvl-3"></div>
+              <div class="heatmap-day lvl-1"></div>
+              <div class="heatmap-day"></div>
+              <div class="heatmap-day lvl-2"></div>
+              <div class="heatmap-day lvl-3"></div>
+              <div class="heatmap-day lvl-4"></div>
+              <div class="heatmap-day lvl-2"></div>
+              <div class="heatmap-day lvl-1"></div>
+              <div class="heatmap-day lvl-4"></div>
+              <div class="heatmap-day"></div>
+              <div class="heatmap-day lvl-3"></div>
+              <div class="heatmap-day lvl-1"></div>
+              <div class="heatmap-day lvl-2"></div>
+              <div class="heatmap-day lvl-4"></div>
+              <div class="heatmap-day lvl-3"></div>
+              <div class="heatmap-day"></div>
+              <div class="heatmap-day lvl-2"></div>
+              <div class="heatmap-day lvl-1"></div>
+              <div class="heatmap-day lvl-4"></div>
+              <div class="heatmap-day lvl-3"></div>
+              <div class="heatmap-day lvl-2"></div>
+              <div class="heatmap-day"></div>
+              <div class="heatmap-day lvl-3"></div>
+              <div class="heatmap-day lvl-1"></div>
+              <div class="heatmap-day lvl-4"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL 2: BOOKINGS TIMELINE (DRAG & DROP) -->
+        <div class="dash-panel" id="panel-bookings">
+          <div class="dash-card">
+            <div class="dash-card-title">
+              <span>Interactive Bookings Timeline</span>
+              <span class="kbm-hint">Drag & Drop cards between columns</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 1rem;">
+              <!-- Today -->
+              <div>
+                <h3 style="font-size: 1rem; color: var(--dash-accent); margin-bottom: 1rem;">TODAY</h3>
+                <div class="timeline-group" id="timeline-today" style="min-height: 300px; border: 1px dashed rgba(255,255,255,0.05); padding: 0.75rem; border-radius: 8px;">
+                  <div class="booking-item-card" id="b1" draggable="true">
+                    <div class="booking-item-header">
+                      <span class="booking-time">9:00 AM</span>
+                      <span class="booking-badge-done">✔ Done</span>
+                    </div>
+                    <div class="booking-title">Interview Call</div>
+                    <div class="booking-client">John (Senior Recruiter)</div>
+                  </div>
+                  <div class="booking-item-card" id="b2" draggable="true">
+                    <div class="booking-item-header">
+                      <span class="booking-time">11:30 AM</span>
+                      <span class="booking-badge-done">✔ Done</span>
+                    </div>
+                    <div class="booking-title">Client Sync Meeting</div>
+                    <div class="booking-client">Emma (Project Director)</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tomorrow -->
+              <div>
+                <h3 style="font-size: 1rem; color: var(--dash-accent); margin-bottom: 1rem;">TOMORROW</h3>
+                <div class="timeline-group" id="timeline-tomorrow" style="min-height: 300px; border: 1px dashed rgba(255,255,255,0.05); padding: 0.75rem; border-radius: 8px;">
+                  <div class="booking-item-card" id="b3" draggable="true">
+                    <div class="booking-item-header">
+                      <span class="booking-time">2:15 PM</span>
+                      <span class="booking-badge-pending">Pending</span>
+                    </div>
+                    <div class="booking-title">Project Consultation</div>
+                    <div class="booking-client">Raj (CEO, WebDev)</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Upcoming / Friday -->
+              <div>
+                <h3 style="font-size: 1rem; color: var(--dash-accent); margin-bottom: 1rem;">FRIDAY</h3>
+                <div class="timeline-group" id="timeline-friday" style="min-height: 300px; border: 1px dashed rgba(255,255,255,0.05); padding: 0.75rem; border-radius: 8px;">
+                  <div class="booking-item-card" id="b4" draggable="true">
+                    <div class="booking-item-header">
+                      <span class="booking-time">4:00 PM</span>
+                      <span class="booking-badge-pending">Pending</span>
+                    </div>
+                    <div class="booking-title">Website Performance Audit</div>
+                    <div class="booking-client">Hana (Tech Lead)</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL 3: CLIENT INBOX DISCORD CHAT -->
+        <div class="dash-panel" id="panel-messages">
+          <div class="discord-grid">
+            <!-- Sidebar -->
+            <div class="discord-sidebar">
+              <div class="discord-sb-header">CLIENT INBOX</div>
+              <div class="discord-channel-list" id="discord-channels-container">
+                <!-- Loaded dynamically -->
+              </div>
+            </div>
+            <!-- Chat section -->
+            <div class="discord-chat">
+              <div class="discord-chat-header">
+                <span class="discord-chat-header-name" id="discord-active-name"># john</span>
+              </div>
+              <div class="discord-chat-messages" id="discord-messages-container">
+                <!-- Messages dynamic load -->
+              </div>
+              <div class="discord-chat-input-area">
+                <div class="discord-input-container">
+                  <input type="text" class="discord-chat-input" id="discord-msg-input" placeholder="Send message..." />
+                  <button class="discord-send-btn" id="discord-send">➤</button>
+                </div>
+                <div class="discord-typing-indicator" id="discord-typing">
+                  <span class="typing-dot"></span>
+                  <span class="typing-dot"></span>
+                  <span class="typing-dot"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL 4: BLOG ANALYTICS -->
+        <div class="dash-panel" id="panel-blogs">
+          <div class="blog-analytics-grid">
+            <div class="dash-card">
+              <div class="dash-card-title">Most Read Articles</div>
+              <div class="blog-row-item">
+                <div class="blog-item-info">
+                  <span class="blog-item-title">How I Built My Custom WebGL Renderer</span>
+                  <span class="blog-item-meta">📖 12.4k views · 6m 42s Avg. Read</span>
+                </div>
+                <div class="blog-stats-sparkline">
+                  <div class="spark-bar" style="height: 10px;"></div>
+                  <div class="spark-bar" style="height: 15px;"></div>
+                  <div class="spark-bar" style="height: 12px;"></div>
+                  <div class="spark-bar" style="height: 24px;"></div>
+                </div>
+              </div>
+              <div class="blog-row-item">
+                <div class="blog-item-info">
+                  <span class="blog-item-title">Advanced CSS Particle Effects in 2026</span>
+                  <span class="blog-item-meta">📖 8.9k views · 4m 10s Avg. Read</span>
+                </div>
+                <div class="blog-stats-sparkline">
+                  <div class="spark-bar" style="height: 8px;"></div>
+                  <div class="spark-bar" style="height: 12px;"></div>
+                  <div class="spark-bar" style="height: 18px;"></div>
+                  <div class="spark-bar" style="height: 16px;"></div>
+                </div>
+              </div>
+              <div class="blog-row-item">
+                <div class="blog-item-info">
+                  <span class="blog-item-title">Optimizing Frontend Assets for 100 Lighthouse score</span>
+                  <span class="blog-item-meta">📖 5.2k views · 9m 15s Avg. Read</span>
+                </div>
+                <div class="blog-stats-sparkline">
+                  <div class="spark-bar" style="height: 14px;"></div>
+                  <div class="spark-bar" style="height: 18px;"></div>
+                  <div class="spark-bar" style="height: 15px;"></div>
+                  <div class="spark-bar" style="height: 20px;"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Blog metrics -->
+            <div class="dash-card">
+              <div class="dash-card-title">Overall Blog Metrics</div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem;">
+                <div style="padding: 1rem; background: rgba(255,255,255,0.02); border-radius: 8px; text-align: center;">
+                  <div style="color: var(--dash-muted); font-size: 0.8rem; text-transform: uppercase;">Total Likes</div>
+                  <div style="font-size: 1.8rem; font-weight: 600; color: var(--dash-accent); margin-top: 0.25rem;">782</div>
+                </div>
+                <div style="padding: 1rem; background: rgba(255,255,255,0.02); border-radius: 8px; text-align: center;">
+                  <div style="color: var(--dash-muted); font-size: 0.8rem; text-transform: uppercase;">Total Shares</div>
+                  <div style="font-size: 1.8rem; font-weight: 600; color: var(--dash-accent); margin-top: 0.25rem;">194</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL 5: INTERACTIVE PROJECTS (MACBOOK 3D HOVER) -->
+        <div class="dash-panel" id="panel-projects">
+          <div class="projects-deck-grid">
+            <!-- Project Card 1 -->
+            <div class="mac-mockup-card">
+              <div class="mac-card-inner">
+                <div class="mac-bezel">
+                  <div class="mac-screen-content">
+                    <div class="mac-preview-img" style="background-image: url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=400&fit=crop&q=80');"></div>
+                    <span style="position: relative; z-index: 1; font-weight: 600;">Creative WebGL App</span>
+                    <div class="mac-shine-overlay"></div>
+                  </div>
+                </div>
+                <h3 style="font-size: 1.1rem; font-weight: 500;">Project Premium Space</h3>
+                <div class="project-tech-tags">
+                  <span class="tech-tag">React</span>
+                  <span class="tech-tag">Three.js</span>
+                  <span class="tech-tag">Supabase</span>
+                </div>
+                <div class="project-bottom-metrics">
+                  <span>👁 487 views</span>
+                  <span>🖱 89 clicks</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Project Card 2 -->
+            <div class="mac-mockup-card">
+              <div class="mac-card-inner">
+                <div class="mac-bezel">
+                  <div class="mac-screen-content">
+                    <div class="mac-preview-img" style="background-image: url('https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=400&fit=crop&q=80');"></div>
+                    <span style="position: relative; z-index: 1; font-weight: 600;">E-commerce Experience</span>
+                    <div class="mac-shine-overlay"></div>
+                  </div>
+                </div>
+                <h3 style="font-size: 1.1rem; font-weight: 500;">NextGen Merch Store</h3>
+                <div class="project-tech-tags">
+                  <span class="tech-tag">GSAP</span>
+                  <span class="tech-tag">NextJS</span>
+                  <span class="tech-tag">Stripe API</span>
+                </div>
+                <div class="project-bottom-metrics">
+                  <span>👁 312 views</span>
+                  <span>🖱 54 clicks</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL 6: REVENUE STRIPE LEDGER -->
+        <div class="dash-panel" id="panel-revenue">
+          <div class="dash-card">
+            <div class="dash-card-title">Stripe-style Revenue ledger</div>
+            <div style="overflow-x: auto;">
+              <table class="stripe-table">
+                <thead>
+                  <tr>
+                    <th>Invoice ID</th>
+                    <th>Customer</th>
+                    <th>Service / Milestone</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Amount</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>#INV-1092</td>
+                    <td>Emma Watson</td>
+                    <td>Figma UI Design Completion</td>
+                    <td>Jul 8, 2026</td>
+                    <td><span class="stripe-badge-success">Paid</span></td>
+                    <td>₹12,500</td>
+                  </tr>
+                  <tr>
+                    <td>#INV-1091</td>
+                    <td>John Doe</td>
+                    <td>WebGL Performance Consultation</td>
+                    <td>Jul 7, 2026</td>
+                    <td><span class="stripe-badge-success">Paid</span></td>
+                    <td>₹8,000</td>
+                  </tr>
+                  <tr>
+                    <td>#INV-1090</td>
+                    <td>Raj Patel</td>
+                    <td>Portfolio Wireframes Deposit</td>
+                    <td>Jul 6, 2026</td>
+                    <td><span class="stripe-badge-pending">Pending</span></td>
+                    <td>₹7,900</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <!-- COMMAND PALETTE MODAL (CMD + K) -->
+  <div class="cmd-palette-overlay" id="cmd-palette">
+    <div class="cmd-palette-modal">
+      <div class="cmd-input-container">
+        <span class="cmd-search-icon">🔍</span>
+        <input type="text" class="cmd-search-input" id="cmd-search-input" placeholder="Search tabs, actions or settings..." />
+      </div>
+      <div class="cmd-results-list" id="cmd-results-list">
+        <div class="cmd-section-label">Command Navigation</div>
+        <div class="cmd-item" data-action="tab:home">
+          <span>Go to Core Analytics Dashboard</span>
+          <span class="cmd-shortcut">Enter</span>
+        </div>
+        <div class="cmd-item" data-action="tab:bookings">
+          <span>Go to Bookings Timeline</span>
+          <span class="cmd-shortcut">↵</span>
+        </div>
+        <div class="cmd-item" data-action="tab:messages">
+          <span>Go to Client Messaging Inbox</span>
+          <span class="cmd-shortcut">↵</span>
+        </div>
+        <div class="cmd-item" data-action="tab:blogs">
+          <span>Go to Blog Analytics</span>
+          <span class="cmd-shortcut">↵</span>
+        </div>
+        <div class="cmd-item" data-action="tab:projects">
+          <span>Go to Interactive Projects</span>
+          <span class="cmd-shortcut">↵</span>
+        </div>
+        <div class="cmd-item" data-action="tab:revenue">
+          <span>Go to Stripe Ledger Ledger</span>
+          <span class="cmd-shortcut">↵</span>
+        </div>
+        <div class="cmd-section-label">Actions</div>
+        <div class="cmd-item" data-action="toast:help">
+          <span>Quick System Diagnostic</span>
+          <span class="cmd-shortcut">?</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATIONS PORTAL -->
+  <div id="toast-container"></div>
 
   <footer class="footer">
     <div class="footer__socials">
